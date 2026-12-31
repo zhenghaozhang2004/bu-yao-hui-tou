@@ -10,7 +10,7 @@ jobs:
         with:
           fetch-depth: 0
       - run: |
-          commit=$(git log --all --format=%H -- bu-yao-hui-tou-mobile.html | head -n 1)
+          commit=$(git log --all --diff-filter=A --format=%H -- bu-yao-hui-tou-mobile.html | head -n 1)
           git show "$commit:bu-yao-hui-tou-mobile.html" > index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
